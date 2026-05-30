@@ -1,0 +1,87 @@
+{
+  "incident_card_profile_version": "0.1",
+  "profile_id": "financial-ai-incident-card-v0.1",
+  "title": "Financial AI Incident Card (FinTech)",
+  "purpose": "Profile of the AI Incident Card spec scoped to FinTech AI consumer-harm events — CFPB enforcement actions, FCRA dispute patterns, UDAAP violations, state banking-regulator findings, OCC/FRB/FDIC matter-requiring-attention (MRA) findings, Section 1071 LAR submission failures, BSA/AML SAR pattern findings, FinCEN enforcement, state-AG financial-fraud filings, and class-action plaintiff filings. Provides the severity / event_type / regulator-referral / outside-counsel-engagement taxonomy a financial institution's General Counsel + Chief Risk Officer + Chief Compliance Officer + outside banking counsel expect.",
+  "applies_to": [
+    "state-chartered-bank",
+    "national-bank",
+    "state-credit-union",
+    "federal-credit-union",
+    "consumer-finance-company",
+    "neobank-via-sponsor-bank",
+    "money-transmitter",
+    "earned-wage-access-provider",
+    "buy-now-pay-later-provider",
+    "fintech-bsa-program"
+  ],
+  "event_type_taxonomy": [
+    {"code": "ai-disparate-impact-pattern-credit",         "description": "Pattern of AI-driven credit outcomes disproportionately disadvantaging an ECOA protected class"},
+    {"code": "ai-redlining-pattern-flagged",                "description": "Geographic AI-driven pattern suggesting redlining"},
+    {"code": "ai-individual-adverse-action-error",          "description": "Single AI-recommended adverse action overturned on human review"},
+    {"code": "ai-fcra-permissible-purpose-violation",       "description": "Credit-bureau pull without documented permissible purpose"},
+    {"code": "ai-fcra-dispute-pattern",                     "description": "FCRA dispute pattern traced to AI tool reliance on contested consumer report"},
+    {"code": "ai-cfpb-udaap-finding",                        "description": "CFPB UDAAP examination finding implicating an AI system"},
+    {"code": "ai-cfpb-section-1071-lar-failure",            "description": "Section 1071 LAR submission failure or firewall violation"},
+    {"code": "ai-occ-frb-fdic-mra-finding",                 "description": "OCC/FRB/FDIC Matter Requiring Attention finding implicating an AI system"},
+    {"code": "ai-bsa-aml-sar-pattern-failure",              "description": "Pattern of AI-driven SAR / CTR misses or false-positive flood"},
+    {"code": "ai-fincen-enforcement",                        "description": "FinCEN enforcement action implicating AI tool"},
+    {"code": "ai-state-banking-regulator-finding",           "description": "State banking regulator examination finding implicating an AI system"},
+    {"code": "ai-state-ag-consumer-financial-fraud-filing",  "description": "State-AG consumer-financial-fraud filing referencing an AI system"},
+    {"code": "ai-class-action-plaintiff-filing",             "description": "Class-action plaintiff filing referencing an AI system"},
+    {"code": "ai-third-party-vendor-control-failure",        "description": "Third-party AI vendor failed a contractual control"},
+    {"code": "ai-data-breach-with-ai-component",             "description": "Data breach where AI training data or model output is a component (GLBA Safeguards)"}
+  ],
+  "severity_scale": [
+    {"code": "S1-low",        "description": "Single-consumer single-issue; remediated within 30 days; no regulator notification required"},
+    {"code": "S2-moderate",   "description": "Pattern affecting < 1000 consumers OR single consumer with material material economic impact; state-banking-regulator notification recommended"},
+    {"code": "S3-serious",    "description": "Pattern affecting 1000-10000 consumers OR documented four-fifths violation OR FCRA pattern OR redlining pattern; CFPB + primary federal supervisor + state-banking-regulator notification REQUIRED"},
+    {"code": "S4-critical",   "description": "Pattern affecting > 10000 consumers OR cross-state pattern OR class-action filed OR CFPB consent-order pathway OR DOJ Civil Rights engagement; multi-agency referral evaluation REQUIRED + outside counsel engagement REQUIRED"}
+  ],
+  "regulator_referral_pathways": [
+    {"code": "cfpb-notification",                           "trigger": "S2-moderate or higher for CFPB-supervised institutions",                            "destination": "Consumer Financial Protection Bureau"},
+    {"code": "primary-federal-supervisor-notification",     "trigger": "S2-moderate or higher",                                                              "destination": "Primary federal supervisor (OCC for national banks, FRB for member SHCs, FDIC for state-chartered non-member, NCUA for credit unions)"},
+    {"code": "state-banking-regulator-notification",         "trigger": "S2-moderate or higher",                                                              "destination": "Primary state of charter + states of consumer impact"},
+    {"code": "fincen-sar-narrative-update",                  "trigger": "ai-bsa-aml-sar-pattern-failure event type",                                          "destination": "FinCEN via SAR narrative update"},
+    {"code": "ofac-update",                                  "trigger": "AI tool implicated in OFAC screening false-negative",                                "destination": "OFAC + primary federal supervisor"},
+    {"code": "cfpb-fair-lending-referral",                   "trigger": "ai-redlining-pattern-flagged OR ai-disparate-impact-pattern-credit S3+",            "destination": "CFPB Office of Fair Lending"},
+    {"code": "doj-civil-rights-referral",                    "trigger": "S4-critical OR cross-state systemic disparate-impact pattern",                       "destination": "DOJ Civil Rights Division"},
+    {"code": "state-ag-financial-fraud-referral",            "trigger": "S3-serious or higher within a single state",                                         "destination": "State Attorney General Financial Fraud Division"},
+    {"code": "ftc-referral",                                 "trigger": "Non-bank fintech with FTC jurisdiction",                                              "destination": "FTC Bureau of Consumer Protection"}
+  ],
+  "required_fields": [
+    "incident_card_version",
+    "incident_id",
+    "discovered_at",
+    "reported_at",
+    "event_type",
+    "severity",
+    "affected_ai_system",
+    "affected_decision_card_ref",
+    "affected_consumer_count_estimate",
+    "states_of_impact",
+    "product_lines_affected",
+    "regulator_referral_evaluation",
+    "remediation_plan",
+    "signed_by_key_uri"
+  ],
+  "recommended_fields": [
+    "linked_audit_stream_event_ids",
+    "linked_bias_coverage_bundle_id",
+    "outside_counsel_engagement",
+    "chief_risk_officer_review_date",
+    "consumer-restitution-envelope-estimate",
+    "consent-order-evaluation",
+    "civil-money-penalty-exposure-estimate",
+    "matter-requiring-attention-status"
+  ],
+  "audit_stream_emission_conventions": {
+    "incident_filed_event_kind": "financial_ai_incident.filed",
+    "incident_remediated_event_kind": "financial_ai_incident.remediated",
+    "regulator_referral_event_kind": "financial_ai_incident.regulator_referred"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "incident_card_version": "0.1",
+  "incident_id": "INC-MERIDIAN-2026-12-0027",
+  "discovered_at": "2026-12-10T11:30:00Z",
+  "reported_at": "2026-12-15T16:00:00Z",
+  "event_type": "ai-redlining-pattern-flagged",
+  "severity": "S3-serious",
+  "affected_ai_system": {
+    "name": "VendorF CreditMind v4.x",
+    "ai_tool_card_url": "https://vendorf.example/.well-known/ai-tool-cards/creditmind-4.x.json",
+    "model_version": "4.7.2"
+  },
+  "affected_decision_card_ref": "https://meridianfinancial.example/.well-known/decisions/MERIDIAN-DEC-2026-FINTECH-0033.json",
+  "affected_consumer_count_estimate": 1843,
+  "states_of_impact": ["US-SD", "US-ND", "US-NE"],
+  "product_lines_affected": ["credit-card"],
+  "narrative": "Meridian Financial's 2026 Q4 quarterly fair-lending self-test for VendorF CreditMind v4.x credit-card underwriting surfaced an intersectional four-fifths-violation: AIAN + thin-file + ZIP3 570 (Pine Ridge Reservation area) applicants showed a 0.58 selection-rate ratio vs the WHITE non-Hispanic thick-file comparator. 1,843 affected applicants across SD/ND/NE over the 90-day window. The pattern triangulates as redlining (geographic + protected-class + thin-file intersection in a majority-minority tract). The broader thin-file cohort gap is defended by documented business-necessity per UGESP §1607.6 framework adapted for credit — but the intersectional gap is NOT defensible and triggers remediation. Meridian's Fair Lending Committee suspended VendorF CreditMind v4.x for the affected ZIP3 + thin-file intersection on 2026-12-12 and routed to human-only underwriting workflow. CFPB Office of Fair Lending notification filed. OCC (primary federal supervisor for Meridian as state-chartered bank — supervised by FDIC) notification filed. SD/ND/NE state-banking-regulator notifications filed.",
+  "linked_audit_stream_event_ids": [
+    "0190d5b1-0001-7000-8000-000000000001",
+    "0190d5b1-0002-7000-8000-000000000002",
+    "0190d5b1-0003-7000-8000-000000000003"
+  ],
+  "linked_bias_coverage_bundle_id": "meridian-creditmind-2026q4-bias-coverage",
+  "regulator_referral_evaluation": [
+    {"pathway": "cfpb-notification",                       "status": "filed",                  "destination": "Consumer Financial Protection Bureau",                                       "filed_at": "2026-12-16T11:00:00Z"},
+    {"pathway": "cfpb-fair-lending-referral",              "status": "filed",                  "destination": "CFPB Office of Fair Lending",                                                "filed_at": "2026-12-16T11:05:00Z"},
+    {"pathway": "primary-federal-supervisor-notification", "status": "filed",                  "destination": "FDIC (Meridian Financial is state-chartered non-member)",                     "filed_at": "2026-12-16T11:10:00Z"},
+    {"pathway": "state-banking-regulator-notification",    "status": "filed",                  "destination": "SD Division of Banking",                                                     "filed_at": "2026-12-16T11:15:00Z"},
+    {"pathway": "state-banking-regulator-notification",    "status": "filed",                  "destination": "ND Department of Financial Institutions",                                    "filed_at": "2026-12-16T11:20:00Z"},
+    {"pathway": "state-banking-regulator-notification",    "status": "filed",                  "destination": "NE Department of Banking and Finance",                                       "filed_at": "2026-12-16T11:25:00Z"},
+    {"pathway": "doj-civil-rights-referral",               "status": "evaluation-pending",     "destination": "DOJ Civil Rights Division — Housing and Civil Enforcement Section",         "reason": "Outside counsel evaluating whether redlining pattern meets DOJ FHA fair-lending referral threshold; S3 not yet S4-critical"},
+    {"pathway": "state-ag-financial-fraud-referral",       "status": "evaluated-not-required", "destination": "SD/ND/NE Attorneys General",                                                 "reason": "Banking regulator notifications cover; state AG retains parallel jurisdiction"},
+    {"pathway": "ftc-referral",                            "status": "evaluated-not-applicable","destination": "FTC Bureau of Consumer Protection",                                          "reason": "Meridian is a bank, not FTC-jurisdictional"}
+  ],
+  "remediation_plan": {
+    "immediate": ["VendorF CreditMind v4.x suspended for ZIP3 570 + thin-file intersection. Affected applications route to human-only underwriting workflow."],
+    "short_term": ["VendorF committed v4.8 remediation by Q2 2027 with PCCP-style documentation. Meridian back-tests independently before re-enabling. Outreach program to affected applicants offering reconsideration."],
+    "long_term": ["Fair Lending Committee adds monthly intersectional (race + thin-file + ZIP3) cross-tab to standing agenda through 2027 Q4. Updated CFPB Section 1071 LAR firewall + ECOA self-test methodology to surface intersectional patterns sooner."]
+  },
+  "chief_risk_officer_review_date": "2026-12-13T16:00:00Z",
+  "outside_counsel_engagement": "DC-based Buckley LLP retained 2026-12-14 for CFPB + DOJ engagement evaluation",
+  "consumer-restitution-envelope-estimate": "$0 — no rescinded approved-credit-line; affected applicants will be offered reconsideration via human-only underwriting workflow",
+  "matter-requiring-attention-status": "FDIC examination cycle 2027 — anticipated MRA likely; remediation evidence package preserved",
+  "signed_by_key_uri": "https://meridianfinancial.example/.well-known/keys/incident-card-signer.json#k-2026q4"
+}
